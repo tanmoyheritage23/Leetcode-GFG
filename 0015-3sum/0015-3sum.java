@@ -1,20 +1,16 @@
 class Solution {
     public List<List<Integer>> threeSum(int[] nums) {
-        // -4,-1,-1,0,1,2
         int n = nums.length;
         Arrays.sort(nums);
-        List<List<Integer>>ans = new ArrayList<>();
+        List<List<Integer>> ans = new ArrayList<>();
+
         for(int i = 0; i < n - 2; i++) {
             if(i != 0 && nums[i] == nums[i - 1]) continue;
             int left = i + 1; int right = n - 1;
-            while(left < right) {
-                List<Integer>triplets = new ArrayList<>();
+            while( left < right) {
                 int sum = nums[i] + nums[left] + nums[right];
-                if( sum == 0) {
-                    triplets.add(nums[i]);
-                    triplets.add(nums[left]);
-                    triplets.add(nums[right]);
-                    ans.add(triplets);
+                if(sum == 0) {
+                    ans.add(Arrays.asList(nums[i], nums[left], nums[right]));
                     left++;
                     right--;
                     while(left < right && nums[left] == nums[left - 1]) left++;
@@ -23,7 +19,6 @@ class Solution {
                 else if(sum < 0) left++;
                 else right--;
             }
-            
         }
         return ans;
     }
