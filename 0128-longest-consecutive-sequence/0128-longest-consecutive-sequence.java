@@ -1,30 +1,19 @@
 class Solution {
     public int longestConsecutive(int[] nums) {
-         if (nums.length == 0) return 0; // Edge case: Empty array
-
-        Set<Integer> numSet = new HashSet<>();
-        for (int num : nums) {
-            numSet.add(num);
-        }
-
-        int maxLength = 0;
-
-        for (int num : numSet) {
-            
-            if (!numSet.contains(num - 1)) { // This num could be the staring point 
-                int currentNum = num;
-                int count = 1;
-
-                // Count consecutive numbers
-                while (numSet.contains(currentNum + 1)) {
-                    currentNum++;
-                    count++;
-                }
-
-                maxLength = Math.max(maxLength, count);
+        Set<Integer> numPresent = Arrays.stream(nums).boxed().collect(Collectors.toSet());
+        int longest = 0;
+        int prevNum = Integer.MIN_VALUE;
+        for(int num: nums) {
+            int currNum = num;
+            int count = 1;
+            if((numPresent.contains(num - 1)) || (num == prevNum)) continue;
+            while(numPresent.contains(currNum + 1)) {
+                count++;
+                currNum = currNum + 1;
             }
+            longest = Math.max(longest, count);
+            prevNum = num;
         }
-
-        return maxLength;
+        return longest;
     }
 }
